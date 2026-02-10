@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-shield-alt"></i> Privacy Policy</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <div class="mb-4">
+                    <h4><i class="fas fa-lock"></i> Your Privacy Matters</h4>
+                    <p class="lead">
+                        At DayFlow, we are committed to protecting your privacy and ensuring the security of your
+                        personal information.
+                    </p>
+                </div>
+
+                <div class="glass-card mb-4" style="background: rgba(102, 126, 234, 0.1);">
+                    <h5><i class="fas fa-database"></i> Data Collection</h5>
+                    <p>
+                        We only collect the task information you provide to help you manage your daily schedule
+                        effectively.
+                        Your data is stored securely and is never shared with third parties.
+                    </p>
+                </div>
+
+                <div class="glass-card mb-4" style="background: rgba(118, 75, 162, 0.1);">
+                    <h5><i class="fas fa-user-shield"></i> Data Usage</h5>
+                    <p>
+                        Your task data is used solely for the purpose of providing you with a personalized task
+                        management experience.
+                        We do not use your data for advertising or marketing purposes.
+                    </p>
+                </div>
+
+                <div class="glass-card mb-4" style="background: rgba(79, 172, 254, 0.1);">
+                    <h5><i class="fas fa-shield-virus"></i> Data Security</h5>
+                    <p>
+                        We implement industry-standard security measures to protect your data from unauthorized access,
+                        alteration, or destruction.
+                    </p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                    <a asp-controller="Task" asp-action="Index" class="btn btn-success btn-lg">
+                        <i class="fas fa-tasks"></i> View Tasks
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

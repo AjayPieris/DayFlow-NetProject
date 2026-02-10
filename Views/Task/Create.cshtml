@@ -1,0 +1,55 @@
+@model DayFlow.Models.TaskItem
+
+<div class="page-header">
+    <h2><i class="fas fa-plus-circle"></i> Add a New Task</h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-body">
+                <form asp-action="Create" method="post" id="taskForm">
+
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> Time Slot</label>
+                        <input asp-for="TimeSlot" class="form-control" placeholder="e.g., 9:00 AM - 10:00 AM"
+                               required />
+                        <small class="form-text text-muted">When will you work on this task?</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-tasks"></i> Activity</label>
+                        <input asp-for="Activity" class="form-control" placeholder="e.g., Morning Exercise" required />
+                        <small class="form-text text-muted">What do you plan to do?</small>
+                    </div>
+
+                    <div class="form-group form-check">
+                        <input class="form-check-input" type="checkbox" asp-for="IsCompleted" id="isCompleted" />
+                        <label class="form-check-label" for="isCompleted">
+                            <i class="fas fa-check-square"></i> Mark as already completed
+                        </label>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save"></i> Save Task
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-lg">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+            document.getElementById('taskForm').addEventListener('submit', function (e) {
+                const button = this.querySelector('button[type="submit"]');
+                button.innerHTML = '<span class="loading"></span> Saving...';
+                button.disabled = true;
+            });
+    </script>
+}

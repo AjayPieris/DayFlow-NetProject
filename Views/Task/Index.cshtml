@@ -1,0 +1,71 @@
+@model IEnumerable<DayFlow.Models.TaskItem>
+
+<div class="page-header">
+    <h2><i class="fas fa-calendar-day"></i> My Daily Schedule</h2>
+</div>
+
+<div class="text-center mb-5">
+    <a href="/Task/Create" class="btn btn-success btn-lg">
+        <i class="fas fa-plus-circle"></i> Add New Task
+    </a>
+</div>
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        int delay = 0;
+        foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4" style="animation-delay: @(delay * 0.1)s;">
+                <div class="task-card @(item.IsCompleted ? "completed" : "")">
+                    <div class="task-time">
+                        <i class="fas fa-clock"></i> @item.TimeSlot
+                    </div>
+                    <div class="task-activity">
+                        @item.Activity
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="task-status">
+                            @if (item.IsCompleted)
+                            {
+                                <span style="color: #4facfe; font-size: 1.5rem;">
+                                    <i class="fas fa-check-circle"></i>
+                                </span>
+                                <span style="color: #4facfe; font-weight: 600;">Completed</span>
+                            }
+                            else
+                            {
+                                <span style="color: #feca57; font-size: 1.5rem;">
+                                    <i class="fas fa-hourglass-half"></i>
+                                </span>
+                                <span style="color: #feca57; font-weight: 600;">Pending</span>
+                            }
+                        </div>
+                        <div>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            delay++;
+        }
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="glass-card text-center" style="padding: 4rem 2rem;">
+                <i class="fas fa-inbox fa-4x mb-4" style="opacity: 0.5;"></i>
+                <h3>No Tasks Yet</h3>
+                <p class="lead">Start organizing your day by adding your first task!</p>
+                <a href="/Task/Create" class="btn btn-success btn-lg mt-3">
+                    <i class="fas fa-plus-circle"></i> Create Your First Task
+                </a>
+            </div>
+        </div>
+    }
+</div>

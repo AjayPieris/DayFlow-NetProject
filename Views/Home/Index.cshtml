@@ -1,0 +1,48 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="welcome-section">
+    <div class="container">
+        <h1 class="display-3 mb-4">
+            <i class="fas fa-water"></i> Welcome to DayFlow
+        </h1>
+        <p class="lead mb-5">
+            Your Beautiful Task Management System<br />
+            <span style="font-size: 1.1rem;">Organize your day with style and grace</span>
+        </p>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="glass-card" style="animation-delay: 0.2s;">
+                    <i class="fas fa-calendar-check fa-3x mb-3" style="color: rgba(255,255,255,0.9);"></i>
+                    <h4>Plan Your Day</h4>
+                    <p>Create and organize your daily schedule with ease</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="glass-card" style="animation-delay: 0.4s;">
+                    <i class="fas fa-check-circle fa-3x mb-3" style="color: rgba(255,255,255,0.9);"></i>
+                    <h4>Track Progress</h4>
+                    <p>Mark tasks as complete and watch your productivity soar</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="glass-card" style="animation-delay: 0.6s;">
+                    <i class="fas fa-chart-line fa-3x mb-3" style="color: rgba(255,255,255,0.9);"></i>
+                    <h4>Stay Focused</h4>
+                    <p>Keep your goals in sight with our beautiful interface</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5">
+            <a asp-controller="Task" asp-action="Index" class="btn btn-primary btn-lg">
+                <i class="fas fa-tasks"></i> View My Tasks
+            </a>
+            <a asp-controller="Task" asp-action="Create" class="btn btn-success btn-lg">
+                <i class="fas fa-plus-circle"></i> Add New Task
+            </a>
+        </div>
+    </div>
+</div>
